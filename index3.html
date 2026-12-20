@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ragul's website</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+</head>
+<body>
+
+<div class="container my-4" style="max-width: 820px;">
+  <div class="card bg-dark text-white border-0 shadow overflow-hidden">
+    <div class="ratio ratio-16x9 bg-black">
+      <video id="bsVideo" class="w-100 h-100" poster="poster.jpg" preload="metadata" controlsList="download">
+        <source src="videos/video.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+    </div>
+
+    <div class="card-body bg-dark py-2 px-3">
+      <div class="d-flex align-items-center gap-2">
+        <button id="playPauseBtn" class="btn btn-sm btn-primary" type="button">Play</button>
+        <input id="seekBar" type="range" class="form-range flex-grow-1" min="0" max="100" value="0" step="0.1">
+        <span id="timeLabel" class="small text-secondary font-monospace">00:00 / 00:00</span>
+        <input id="volumeBar" type="range" class="form-range" style="width: 90px;" min="0" max="1" step="0.05" value="1">
+        <button id="fullscreenBtn" class="btn btn-sm btn-outline-light" type="button">FS</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <div class="text-center">
+        <h2 class="text-center" style="font-family: Verdana, Geneva, Tahoma, sans-serif;">This is for you my dear daughter 😘 and my love for you will never end🥹</h2>
+        <img src="images/iloveyou.gif" class="rounded" alt="i love you" height="170px">
+    </div>
+
+    <script src="index2.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+
+<script>
+  const video = document.getElementById('bsVideo');
+  const playPauseBtn = document.getElementById('playPauseBtn');
+  const seekBar = document.getElementById('seekBar');
+  const volumeBar = document.getElementById('volumeBar');
+  const timeLabel = document.getElementById('timeLabel');
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+  const fmt = (sec) => {
+    if (!Number.isFinite(sec)) return '00:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  };
+
+  playPauseBtn.addEventListener('click', () => {
+    if (video.paused) video.play();
+    else video.pause();
+  });
+
+  video.addEventListener('play', () => (playPauseBtn.textContent = 'Pause'));
+  video.addEventListener('pause', () => (playPauseBtn.textContent = 'Play'));
+
+  video.addEventListener('timeupdate', () => {
+    if (video.duration) {
+      seekBar.value = (video.currentTime / video.duration) * 100;
+    }
+    timeLabel.textContent = `${fmt(video.currentTime)} / ${fmt(video.duration)}`;
+  });
+
+  seekBar.addEventListener('input', () => {
+    if (video.duration) {
+      video.currentTime = (seekBar.value / 100) * video.duration;
+    }
+  });
+
+  volumeBar.addEventListener('input', () => {
+    video.volume = volumeBar.value;
+  });
+
+  fullscreenBtn.addEventListener('click', () => {
+    const target = video.closest('.card') || video;
+    if (!document.fullscreenElement) target.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  });
+</script>
+</body>
+</html>
